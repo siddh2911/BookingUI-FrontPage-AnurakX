@@ -7,7 +7,9 @@ import realReviews from '../data/reviews.json';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const experiences = realReviews.length > 0 ? realReviews : [
+const filteredRealReviews = realReviews.filter(r => Number(r.rating) >= 4);
+
+const experiences = filteredRealReviews.length > 0 ? filteredRealReviews : [
     {
         id: 1,
         name: "Elena & Marco",
