@@ -23,6 +23,7 @@ const Hero = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount, setGues
                     loop={videoPlaylist.length === 1}
                     muted
                     playsInline
+                    poster="/images/varanasi-exterior.jpg"
                     className="hero-video"
                     style={{
                         objectPosition: currentVideoIndex === 0 ? 'center 55%' : 'center center'
@@ -36,9 +37,9 @@ const Hero = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount, setGues
             </div>
 
             <div className="hero-content container">
-                <span className="hero-eyebrow">Welcome to Karuna Villa</span>
+                <span className="hero-eyebrow">Karuna Villa · Luxury Homestay &amp; Airbnb in Varanasi</span>
                 <h1 className="hero-title">A Sanctuary of<br />Timeless Elegance</h1>
-                <p className="hero-subtitle">Experience the pinnacle of luxury in Varanasi in our luxury rooms and suites.</p>
+                <p className="hero-subtitle">Experience our 5-star rated luxury homestay &amp; private villa in Varanasi — serene suites minutes from Kashi Vishwanath, Sarnath &amp; the Ganga Ghats.</p>
             </div>
 
             <div className="hero-search-wrapper container" id="booking-search">

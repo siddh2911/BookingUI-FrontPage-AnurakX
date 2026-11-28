@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://kaunavilla.com/</loc>
-    <lastmod>2026-01-11</lastmod>
+    <loc>https://karunavillas.com/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://karunavillas.com/images/varanasi-exterior.jpg</image:loc>
+      <image:title>Karuna Villa Luxury Homestay &amp; Airbnb in Varanasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://karunavillas.com/images/varanasi-interior.jpg</image:loc>
+      <image:title>Karuna Villa Modern Living Space in Varanasi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://karunavillas.com/images/zenith-card.jpg</image:loc>
+      <image:title>Karuna Villa Zenith Suite Varanasi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://karunavillas.com/food</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

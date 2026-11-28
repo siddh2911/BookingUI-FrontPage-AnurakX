@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { getRooms, getAvailability } from './services/api';
 import { trackClarityEvent } from './services/clarity';
 import Header from './components/Header';
@@ -9,6 +9,24 @@ import BackgroundMusic from './components/BackgroundMusic';
 import Home from './components/Home';
 import FoodOrder from './components/FoodOrder';
 import './App.css';
+
+function RouteMetaUpdater() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const isFood = pathname === '/food';
+    document.title = isFood
+      ? 'In-House Dining & Menu | Karuna Villa Homestay Varanasi'
+      : 'Karuna Villa | Best Luxury Homestay & Airbnb in Varanasi — Book Direct';
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', isFood ? 'https://karunavillas.com/food' : 'https://karunavillas.com/');
+    }
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -143,6 +161,7 @@ function App() {
 
   return (
     <Router>
+      <RouteMetaUpdater />
       <div className="App">
         <Header onBookNow={toggleModal} />
         <Routes>

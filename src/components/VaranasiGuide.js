@@ -90,7 +90,7 @@ const VaranasiGuide = () => {
                     {places.map((place) => (
                         <div key={place.id} className="place-card">
                             <div className="place-image-wrapper">
-                                <img src={place.image} alt={place.title} loading="lazy" />
+                                <img src={place.image} alt={`${place.title} — near Karuna Villa Homestay in Varanasi`} loading="lazy" />
                             </div>
                             <div className="place-content">
                                 <h3 className="place-title">{place.title}</h3>

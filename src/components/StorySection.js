@@ -53,20 +53,20 @@ const StorySection = () => {
                 <div className="story-content-wrapper">
                     <div className="story-visuals">
                         <div className="story-img-card main-img">
-                            <img src="/images/varanasi-hero-custom.jpg" alt="Ganga Aarti Lamps" />
+                            <img src="/images/varanasi-hero-custom.jpg" alt="Ganga Aarti lamps in Varanasi near Karuna Villa homestay" loading="lazy" />
                         </div>
                         <div className="story-img-card secondary-img">
-                            <img src="/images/varanasi-hero-custom-2.jpg" alt="Varanasi Celebration" />
+                            <img src="/images/varanasi-hero-custom-2.jpg" alt="Evening celebration at the Varanasi Ghats" loading="lazy" />
                         </div>
                     </div>
 
                     <div className="story-editorial-text">
-                        <h3>Escape the Ordinary</h3>
+                        <h3>A Peaceful Homestay in the Heart of Varanasi</h3>
                         <p>
                             Varanasi isn't just a destination; it's an awakening. At Karuna Villa, we've curated a
-                            sanctuary that honors this eternal spirit. Whether you're seeking a quiet corner to
-                            reflect or a luxurious base to explore the Ghats, our doors open to a world where
-                            tradition whispers in every corner and modern comfort holds you close.
+                            5-star rated luxury homestay and Airbnb villa in Badalalpur that honors this eternal spirit.
+                            Whether you're seeking a quiet family retreat or a private base to explore Kashi Vishwanath,
+                            Sarnath, and the Ganga Ghats, our doors open to a world where tradition meets modern comfort.
                         </p>
 
                         <div className="story-features">
@@ -87,7 +87,7 @@ const StorySection = () => {
                 </div>
 
                 <div className="story-footer">
-                    <p><em>"While we don't not offer free stays, we offer a value that is priceless—memories carved in stone and silence."</em></p>
+                    <p><em>"While we don't offer ordinary stays, we offer a value that is priceless—memories carved in stone and silence."</em></p>
                 </div>
             </div>
         </section>

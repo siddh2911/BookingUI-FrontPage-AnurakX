@@ -8,6 +8,7 @@ import VaranasiGuide from './VaranasiGuide';
 import Dashboard from './Dashboard';
 import StorySection from './StorySection';
 import CustomerExperiences from './CustomerExperiences';
+import FaqSection from './FaqSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,7 +65,7 @@ const Home = ({
             />
 
 
-            <div ref={contentRef} style={{ overflow: 'hidden' }}>
+            <main ref={contentRef} style={{ overflow: 'hidden' }}>
                 <div className="page-section">
                     <StorySection />
                 </div>
@@ -90,9 +91,12 @@ const Home = ({
                     <CustomerExperiences />
                 </div>
                 <div className="page-section">
+                    <FaqSection />
+                </div>
+                <div className="page-section">
                     <Dashboard />
                 </div>
-            </div>
+            </main>
         </>
     );
 };
