@@ -1,50 +1,86 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronDown } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import './FaqSection.css';
 
-const faqs = [
-    {
-        question: "Is Karuna Villa available on Airbnb and for direct booking in Varanasi?",
-        answer: "Yes. Karuna Villa is a 5-star rated Airbnb and luxury homestay in Varanasi. Booking directly on karunavillas.com avoids third-party platform fees and unlocks seasonal direct-booking discounts of 10%."
-    },
-    {
-        question: "Where is Karuna Villa located in Varanasi, and how close is it to Kashi Vishwanath Temple, Sarnath, and the Ghats?",
-        answer: "Karuna Villa is located in VDA Colony, Phase-1, Badalalpur, Varanasi (221002) — a quiet, safe residential neighborhood with easy road connectivity to Sarnath, Kashi Vishwanath Temple, Dashashwamedh Ghat, Assi Ghat, and Lal Bahadur Shastri International Airport."
-    },
-    {
-        question: "Can families or groups book the entire homestay villa in Varanasi?",
-        answer: "Yes. Guests can book individual private suites such as Karuna Villa Elite and Karuna Villa Zenith, or reserve the entire villa exclusively for family trips, spiritual retreats, and group stays in Varanasi."
-    },
-    {
-        question: "What amenities are included at Karuna Villa homestay?",
-        answer: "Every stay includes air-conditioned bedrooms, high-speed Wi-Fi, dedicated workspaces, modern bathrooms, peaceful living areas, free parking, fresh in-house dining options, and personalized local host assistance."
-    },
-    {
-        question: "How can I get a discount when booking Karuna Villa directly?",
-        answer: "Select your check-in and check-out dates on karunavillas.com and apply our active seasonal promo code (WINTER10 from Nov 20 to Mar 30, or SUMMER10 the rest of the year) for 10% off your direct stay."
-    },
-    {
-        question: "What are the check-in and check-out times at Karuna Villa?",
-        answer: "Standard check-in is at 1:00 PM and check-out is at 11:00 AM. Early check-in or late check-out can be arranged subject to room availability by contacting us at +91 8953320940."
-    }
-];
+gsap.registerPlugin(ScrollTrigger);
 
 const FaqSection = () => {
     const [openIndex, setOpenIndex] = useState(0);
+    const sectionRef = useRef(null);
+    const answerRefs = useRef([]);
+    const { t } = useLocale();
+    const faqs = t.faq.items;
+
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".faq-header",
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            });
+
+            tl.from(".faq-subtitle", { y: 20, opacity: 0, duration: 0.7, ease: "power2.out" })
+                .from(".faq-title", { y: 28, opacity: 0, duration: 0.85, ease: "power3.out" }, "-=0.45")
+                .from(".faq-header-line", { scaleX: 0, duration: 0.8, ease: "power2.out" }, "-=0.5")
+                .from(".faq-desc", { y: 18, opacity: 0, duration: 0.7, ease: "power2.out" }, "-=0.5");
+
+            gsap.from(".faq-item", {
+                y: 26,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                    trigger: ".faq-list",
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                }
+            });
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
+
+    useEffect(() => {
+        answerRefs.current.forEach((el, idx) => {
+            if (!el) return;
+            gsap.killTweensOf(el);
+            if (openIndex === idx) {
+                gsap.to(el, {
+                    height: "auto",
+                    opacity: 1,
+                    duration: 0.42,
+                    ease: "power3.out"
+                });
+            } else {
+                gsap.to(el, {
+                    height: 0,
+                    opacity: 0,
+                    duration: 0.3,
+                    ease: "power2.inOut"
+                });
+            }
+        });
+    }, [openIndex]);
 
     const toggleIndex = (idx) => {
         setOpenIndex(prev => (prev === idx ? -1 : idx));
     };
 
     return (
-        <section className="faq-section" id="faq" aria-labelledby="faq-heading">
+        <section className="faq-section" id="faq" ref={sectionRef} aria-labelledby="faq-heading">
             <div className="faq-container">
                 <div className="faq-header">
-                    <span className="faq-subtitle">Varanasi Homestay &amp; Stay Guide</span>
-                    <h2 id="faq-heading" className="faq-title">Frequently Asked Questions</h2>
-                    <p className="faq-desc">
-                        Everything you need to know about booking our luxury homestay and Airbnb villa in Varanasi.
-                    </p>
+                    <span className="faq-subtitle">{t.faq.subtitle}</span>
+                    <h2 id="faq-heading" className="faq-title">{t.faq.title}</h2>
+                    <div className="faq-header-line" aria-hidden="true"></div>
+                    <p className="faq-desc">{t.faq.desc}</p>
                 </div>
 
                 <div className="faq-list">
@@ -58,14 +94,23 @@ const FaqSection = () => {
                                     onClick={() => toggleIndex(idx)}
                                     aria-expanded={isOpen}
                                 >
-                                    <span>{item.question}</span>
-                                    <ChevronDown size={20} className="faq-chevron" />
+                                    <span className="faq-question-left">
+                                        <span className="faq-number">{String(idx + 1).padStart(2, '0')}</span>
+                                        <span className="faq-question-text">{item.question}</span>
+                                    </span>
+                                    <span className="faq-icon-wrap" aria-hidden="true">
+                                        <ChevronDown size={18} className="faq-chevron" />
+                                    </span>
                                 </button>
-                                {isOpen && (
+                                <div
+                                    className="faq-answer-wrapper"
+                                    ref={el => { answerRefs.current[idx] = el; }}
+                                    style={{ height: idx === 0 ? 'auto' : 0, opacity: idx === 0 ? 1 : 0 }}
+                                >
                                     <div className="faq-answer">
                                         <p>{item.answer}</p>
                                     </div>
-                                )}
+                                </div>
                             </div>
                         );
                     })}

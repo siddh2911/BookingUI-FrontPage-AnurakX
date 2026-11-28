@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import BookingSearch from './BookingSearch';
+import { useLocale } from '../context/LocaleContext';
 import './Hero.css';
 
 const Hero = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount, setGuestCount }) => {
+    const { t } = useLocale();
     const videoPlaylist = [
         "/videos/IMG_7808.mp4"
     ];
@@ -37,9 +39,9 @@ const Hero = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount, setGues
             </div>
 
             <div className="hero-content container">
-                <span className="hero-eyebrow">Karuna Villa · Luxury Homestay &amp; Airbnb in Varanasi</span>
-                <h1 className="hero-title">A Sanctuary of<br />Timeless Elegance</h1>
-                <p className="hero-subtitle">Experience our 5-star rated luxury homestay &amp; private villa in Varanasi — serene suites minutes from Kashi Vishwanath, Sarnath &amp; the Ganga Ghats.</p>
+                <span className="hero-eyebrow">{t.hero.eyebrow}</span>
+                <h1 className="hero-title">{t.hero.titleLine1}<br />{t.hero.titleLine2}</h1>
+                <p className="hero-subtitle">{t.hero.subtitle}</p>
             </div>
 
             <div className="hero-search-wrapper container" id="booking-search">

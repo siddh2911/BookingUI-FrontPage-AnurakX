@@ -1,12 +1,14 @@
 import React, { useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../context/LocaleContext';
 import './StorySection.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const StorySection = () => {
     const sectionRef = useRef(null);
+    const { t } = useLocale();
 
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
@@ -45,8 +47,8 @@ const StorySection = () => {
         <section className="story-section" id="story" ref={sectionRef}>
             <div className="story-container">
                 <div className="story-header">
-                    <span className="chapter-marker">The Experience</span>
-                    <h2>Not Just a Stay.<br />A State of Mind.</h2>
+                    <span className="chapter-marker">{t.story.marker}</span>
+                    <h2>{t.story.titleLine1}<br />{t.story.titleLine2}</h2>
                     <div className="header-line"></div>
                 </div>
 
@@ -61,33 +63,28 @@ const StorySection = () => {
                     </div>
 
                     <div className="story-editorial-text">
-                        <h3>A Peaceful Homestay in the Heart of Varanasi</h3>
-                        <p>
-                            Varanasi isn't just a destination; it's an awakening. At Karuna Villa, we've curated a
-                            5-star rated luxury homestay and Airbnb villa in Badalalpur that honors this eternal spirit.
-                            Whether you're seeking a quiet family retreat or a private base to explore Kashi Vishwanath,
-                            Sarnath, and the Ganga Ghats, our doors open to a world where tradition meets modern comfort.
-                        </p>
+                        <h3>{t.story.subheading}</h3>
+                        <p>{t.story.body}</p>
 
                         <div className="story-features">
                             <div className="feature-item">
                                 <span className="feature-icon">✨</span>
-                                <h4>Curated Luxury</h4>
+                                <h4>{t.story.feature1}</h4>
                             </div>
                             <div className="feature-item">
                                 <span className="feature-icon">🌿</span>
-                                <h4>Quietude</h4>
+                                <h4>{t.story.feature2}</h4>
                             </div>
                             <div className="feature-item">
                                 <span className="feature-icon">🤝</span>
-                                <h4>Service</h4>
+                                <h4>{t.story.feature3}</h4>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div className="story-footer">
-                    <p><em>"While we don't offer ordinary stays, we offer a value that is priceless—memories carved in stone and silence."</em></p>
+                    <p><em>{t.story.quote}</em></p>
                 </div>
             </div>
         </section>

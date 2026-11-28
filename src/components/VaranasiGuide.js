@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../context/LocaleContext';
 import './VaranasiGuide.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -39,6 +40,7 @@ const places = [
 
 const VaranasiGuide = () => {
     const sectionRef = React.useRef(null);
+    const { t } = useLocale();
 
     React.useEffect(() => {
         const ctx = gsap.context(() => {
@@ -78,12 +80,9 @@ const VaranasiGuide = () => {
         <section className="varanasi-guide" id="varanasi-guide" ref={sectionRef}>
             <div className="guide-container">
                 <div className="guide-header">
-                    <span className="guide-subtitle">Discover the City</span>
-                    <h2 className="guide-title">The Soul of Varanasi</h2>
-                    <p className="guide-desc">
-                        Immerse yourself in the spiritual capital of India. Explore ancient temples,
-                        witness the divine Ganga Aarti, and walk through the timeless alleys of Kashi.
-                    </p>
+                    <span className="guide-subtitle">{t.guide.subtitle}</span>
+                    <h2 className="guide-title">{t.guide.title}</h2>
+                    <p className="guide-desc">{t.guide.desc}</p>
                 </div>
 
                 <div className="places-grid">

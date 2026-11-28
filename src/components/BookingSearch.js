@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
 import { Calendar, Users } from 'lucide-react';
 import { getActivePromoCode } from '../utils/promo';
+import { useLocale } from '../context/LocaleContext';
 import './BookingSearch.css';
 
 const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount, setGuestCount }) => {
     const [coupon, setCoupon] = useState('');
     const [couponMessage, setCouponMessage] = useState('');
+    const [couponStatus, setCouponStatus] = useState('');
+    const { t, language } = useLocale();
 
     const formatDate = (date) => {
         if (!date) return '';
-        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return date.toLocaleDateString(language === 'en' ? 'en-US' : language, { month: 'short', day: 'numeric' });
     };
 
     const handleCouponChange = (e) => {
         setCoupon(e.target.value);
         setCouponMessage('');
+        setCouponStatus('');
     };
 
     const handleSearchClick = () => {
@@ -23,19 +27,24 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
         if (code) {
             if (code === activePromoCode) {
                 if (!checkIn || !checkOut) {
-                    setCouponMessage('Please select dates first');
+                    setCouponStatus('error');
+                    setCouponMessage(t.search.selectDatesFirst);
                 } else {
-                    setCouponMessage('Code applied successfully!');
+                    setCouponStatus('success');
+                    setCouponMessage(t.search.codeApplied);
                     onSearch(10);
                 }
             } else if (code === 'SUMMER10' || code === 'WINTER10') {
-                setCouponMessage(`Seasonal offer ended — use ${activePromoCode} instead!`);
+                setCouponStatus('error');
+                setCouponMessage(`${t.search.seasonalEnded} ${activePromoCode} ${t.search.instead}`);
                 onSearch(0);
             } else if (code === 'LUCKY 10') {
-                setCouponMessage('This code was valid for the first 10 users');
+                setCouponStatus('error');
+                setCouponMessage(t.search.luckyExpired);
                 onSearch(0);
             } else {
-                setCouponMessage('Invalid Coupon Code');
+                setCouponStatus('error');
+                setCouponMessage(t.search.invalidCode);
                 onSearch(0);
             }
         } else {
@@ -47,12 +56,12 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
         <div className="booking-search-bar">
             <div className="search-field">
 
-                <label>Check-in</label>
+                <label>{t.search.checkIn}</label>
                 <div className="input-with-icon" onClick={onOpenCalendar} style={{ cursor: 'pointer' }}>
                     <Calendar size={18} className="field-icon" />
                     <input
                         type="text"
-                        placeholder="Add dates"
+                        placeholder={t.search.addDates}
                         value={formatDate(checkIn)}
                         readOnly
                     />
@@ -62,12 +71,12 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
             <div className="divider-vertical"></div>
 
             <div className="search-field">
-                <label>Check-out</label>
+                <label>{t.search.checkOut}</label>
                 <div className="input-with-icon" onClick={onOpenCalendar} style={{ cursor: 'pointer' }}>
                     <Calendar size={18} className="field-icon" />
                     <input
                         type="text"
-                        placeholder="Add dates"
+                        placeholder={t.search.addDates}
                         value={formatDate(checkOut)}
                         readOnly
                     />
@@ -77,7 +86,7 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
             <div className="divider-vertical"></div>
 
             <div className="search-field">
-                <label>Guests</label>
+                <label>{t.search.guests}</label>
                 <div className="input-with-icon">
                     <Users size={18} className="field-icon" />
                     <select
@@ -85,7 +94,7 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
                         onChange={(e) => setGuestCount(parseInt(e.target.value))}
                     >
                         {[...Array(4)].map((_, i) => (
-                            <option key={i + 1} value={`${i + 1} Adults`}>{i + 1} Adults</option>
+                            <option key={i + 1} value={`${i + 1} Adults`}>{i + 1} {t.search.adults}</option>
                         ))}
                     </select>
                 </div>
@@ -94,25 +103,25 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
             <div className="divider-vertical"></div>
 
             <div className="search-field coupon-field">
-                <label>Promo Code</label>
+                <label>{t.search.promoCode}</label>
                 <div className="input-with-icon">
                     <input
                         type="text"
-                        placeholder="Add code"
+                        placeholder={t.search.addCode}
                         value={coupon}
                         onChange={handleCouponChange}
-                        className={couponMessage ? 'error-input' : ''}
+                        className={couponStatus === 'error' ? 'error-input' : ''}
                     />
                 </div>
                 {couponMessage && (
-                    <span className={couponMessage.includes('successfully') ? 'coupon-success' : 'coupon-error'}>
+                    <span className={couponStatus === 'success' ? 'coupon-success' : 'coupon-error'}>
                         {couponMessage}
                     </span>
                 )}
             </div>
 
             <button className="search-btn" onClick={handleSearchClick}>
-                Book Stay
+                {t.search.bookStay}
             </button>
         </div>
     );

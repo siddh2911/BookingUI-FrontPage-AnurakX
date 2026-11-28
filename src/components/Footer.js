@@ -1,7 +1,9 @@
 import React from 'react';
+import { useLocale } from '../context/LocaleContext';
 import './Footer.css';
 
 const Footer = () => {
+    const { t } = useLocale();
     return (
         <footer className="standard-footer" id="contact">
             <div className="container footer-content-grid">
@@ -15,40 +17,40 @@ const Footer = () => {
 
                 
                 <div className="footer-col">
-                    <h4>Explore</h4>
+                    <h4>{t.footer.explore}</h4>
                     <ul>
-                        <li><a href="#rooms">Rooms &amp; Suites</a></li>
-                        <li><a href="#experiences">Amenities</a></li>
-                        <li><a href="#varanasi-guide">Varanasi Guide</a></li>
-                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#rooms">{t.footer.roomsSuites}</a></li>
+                        <li><a href="#experiences">{t.footer.amenities}</a></li>
+                        <li><a href="#varanasi-guide">{t.footer.varanasiGuide}</a></li>
+                        <li><a href="#faq">{t.footer.faqs}</a></li>
                     </ul>
                 </div>
 
                 
                 <div className="footer-col">
-                    <h4>Information</h4>
+                    <h4>{t.footer.information}</h4>
                     <ul>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#careers">Careers</a></li>
-                        <li><a href="#privacy">Privacy Policy</a></li>
-                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#about">{t.footer.aboutUs}</a></li>
+                        <li><a href="#careers">{t.footer.careers}</a></li>
+                        <li><a href="#privacy">{t.footer.privacy}</a></li>
+                        <li><a href="#terms">{t.footer.terms}</a></li>
                         
                     </ul>
                 </div>
 
                 
                 <div className="footer-col">
-                    <h4>Newsletter</h4>
-                    <p>Subscribe for exclusive offers.</p>
+                    <h4>{t.footer.newsletter}</h4>
+                    <p>{t.footer.newsletterDesc}</p>
                     <div className="newsletter-form">
-                        <input type="email" placeholder="Your email address" />
-                        <button>Subscribe</button>
+                        <input type="email" placeholder={t.footer.emailPlaceholder} />
+                        <button>{t.footer.subscribe}</button>
                     </div>
                 </div>
             </div>
 
             <div className="footer-bottom container">
-                <p>&copy; {new Date().getFullYear()} Karuna Villa. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} Karuna Villa. {t.footer.rights}</p>
             </div>
         </footer>
     );

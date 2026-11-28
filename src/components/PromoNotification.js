@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { X, Gift } from 'lucide-react';
 import { getActivePromoCode } from '../utils/promo';
+import { useLocale } from '../context/LocaleContext';
 import './PromoNotification.css';
 
 const PromoNotification = () => {
     const [isVisible, setIsVisible] = useState(true);
     const [isMobile, setIsMobile] = useState(window.innerWidth < 600);
     const activePromoCode = getActivePromoCode();
+    const { t } = useLocale();
 
     React.useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth < 600);
@@ -22,9 +24,9 @@ const PromoNotification = () => {
                 <Gift size={isMobile ? 14 : 16} className="promo-icon" />
                 <span className="promo-text">
                     {isMobile ? (
-                        <>Get 10% Off • Code: <span className="promo-code">{activePromoCode}</span></>
+                        <>{t.promo.mobile} <span className="promo-code">{activePromoCode}</span></>
                     ) : (
-                        <>Special Offer: Use code <span className="promo-code">{activePromoCode}</span> for 10% off!</>
+                        <>{t.promo.desktopPrefix} <span className="promo-code">{activePromoCode}</span> {t.promo.desktopSuffix}</>
                     )}
                 </span>
             </div>

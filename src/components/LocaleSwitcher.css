@@ -1,0 +1,134 @@
+.locale-switcher {
+    position: relative;
+}
+
+.locale-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(8px);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.locale-trigger:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.standard-header.scrolled .locale-trigger {
+    border-color: rgba(15, 23, 42, 0.2);
+    color: var(--text-primary);
+    background: #fafafa;
+}
+
+.standard-header.scrolled .locale-trigger:hover {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+}
+
+.locale-sep {
+    opacity: 0.6;
+}
+
+.locale-caret {
+    transition: transform 0.2s ease;
+}
+
+.locale-caret.open {
+    transform: rotate(180deg);
+}
+
+.locale-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 270px;
+    background: #ffffff;
+    color: var(--text-primary);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+    z-index: 1200;
+    text-align: left;
+}
+
+.locale-detected {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.locale-group-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.locale-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.locale-option {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #fafafa;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.locale-option:hover {
+    border-color: var(--accent);
+    background: #fffbeb;
+}
+
+.locale-option.active {
+    background: var(--text-primary);
+    color: #ffffff;
+    border-color: var(--text-primary);
+}
+
+.locale-divider {
+    height: 1px;
+    background: rgba(15, 23, 42, 0.08);
+    margin: 12px 0;
+}
+
+@media (max-width: 768px) {
+    .standard-header.scrolled .locale-trigger {
+        border-color: rgba(255, 255, 255, 0.35);
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .locale-dropdown {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

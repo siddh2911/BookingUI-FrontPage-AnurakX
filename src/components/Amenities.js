@@ -2,32 +2,34 @@ import React, { useRef, useLayoutEffect } from 'react';
 import { MapPin, Coffee, Home, Users, Shield, Bell } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../context/LocaleContext';
 import './Amenities.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const amenities = [
-    { icon: <Home size={24} />, title: "Your Private Space", desc: "The privacy and comfort of a full apartment." },
-    { icon: <Coffee size={24} />, title: "Home Comforts", desc: "Fully furnished suites with modern essentials." },
-    { icon: <MapPin size={24} />, title: "Peaceful Location", desc: "Quiet setting minutes from Ghats & temples." },
-    { icon: <Users size={24} />, title: "For Every Traveler", desc: "Ideal for families, workations, and spiritual retreats." },
-    { icon: <Shield size={24} />, title: "Safe & Welcoming", desc: "A secure, hygienic, and friendly environment." },
-    { icon: <Bell size={24} />, title: "Assisted Service", desc: "Personalized host assistance for all your needs." }
+const amenityIcons = [
+    <Home size={24} />,
+    <Coffee size={24} />,
+    <MapPin size={24} />,
+    <Users size={24} />,
+    <Shield size={24} />,
+    <Bell size={24} />
 ];
 
 const Amenities = () => {
+    const { t } = useLocale();
     return (
         <section className="amenities-section" id="experiences">
             <div className="amenities-container">
                 <div className="section-header">
-                    <span className="section-subtitle">Services & Facilities</span>
-                    <h2 className="section-title">Designed for Comfort</h2>
+                    <span className="section-subtitle">{t.amenities.subtitle}</span>
+                    <h2 className="section-title">{t.amenities.title}</h2>
                 </div>
 
                 <div className="amenities-grid">
-                    {amenities.map((item, index) => (
+                    {t.amenities.items.map((item, index) => (
                         <div key={index} className="amenity-card">
-                            <div className="amenity-icon">{item.icon}</div>
+                            <div className="amenity-icon">{amenityIcons[index]}</div>
                             <h4>{item.title}</h4>
                             <p>{item.desc}</p>
                         </div>

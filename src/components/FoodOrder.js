@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { ShoppingBag, Star, Clock, Info, X, Plus, Minus, CheckCircle, Utensils } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../context/LocaleContext';
 import './FoodOrder.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -108,6 +109,7 @@ const MENU_ITEMS = [
 ];
 
 const FoodOrder = () => {
+    const { formatPrice } = useLocale();
     const [activeCategory, setActiveCategory] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [cart, setCart] = useState([]);
@@ -326,7 +328,7 @@ const FoodOrder = () => {
                                     <div key={item.id} className="cart-item">
                                         <div className="item-details">
                                             <h4>{item.name}</h4>
-                                            <p>₹{item.price}</p>
+                                            <p>{formatPrice(item.price)}</p>
                                         </div>
                                         <div className="quantity-controls">
                                             <button onClick={() => updateQuantity(item.id, -1)}><Minus size={14} /></button>
@@ -340,7 +342,7 @@ const FoodOrder = () => {
                             <div className="cart-summary">
                                 <div className="summary-row">
                                     <span>Subtotal</span>
-                                    <span>₹{totalAmount}</span>
+                                    <span>{formatPrice(totalAmount)}</span>
                                 </div>
                                 <div className="summary-row">
                                     <span>Delivery Fee</span>
@@ -348,7 +350,7 @@ const FoodOrder = () => {
                                 </div>
                                 <div className="summary-total">
                                     <span>Total</span>
-                                    <span>₹{totalAmount}</span>
+                                    <span>{formatPrice(totalAmount)}</span>
                                 </div>
 
                                 <div className="checkout-form">
@@ -435,7 +437,7 @@ const FoodOrder = () => {
                             <div className="card-content">
                                 <div className="card-header">
                                     <h3>{item.name}</h3>
-                                    <span className="price">₹{item.price}</span>
+                                    <span className="price">{formatPrice(item.price)}</span>
                                 </div>
                                 <p className="description">{item.description}</p>
                                 <div className="card-footer">
@@ -471,7 +473,7 @@ const FoodOrder = () => {
                     </div>
                     <div className="cart-btn-label">
                         <span>View Cart</span>
-                        <span className="cart-total-badge">₹{totalAmount}</span>
+                        <span className="cart-total-badge">{formatPrice(totalAmount)}</span>
                     </div>
                 </button>
             )}

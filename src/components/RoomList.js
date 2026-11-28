@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { Users, Maximize, ArrowRight, X, Home, Instagram, MapPin, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLocale } from '../context/LocaleContext';
 import './RoomList.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -46,6 +47,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
     const [pendingRoomIndex, setPendingRoomIndex] = useState(null);
     const sliderRef = useRef(null);
     const sectionRef = useRef(null);
+    const { t, currencySymbol, convertFromINR } = useLocale();
 
     const scroll = (direction) => {
         if (sliderRef.current) {
@@ -178,9 +180,9 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
         <section className="room-list-section" id="rooms" ref={sectionRef}>
             <div className="container room-list-container">
                 <div className="section-header">
-                    <span className="section-subtitle">Accommodations</span>
-                    <h2 className="section-title">Available Rooms</h2>
-                    <p className="section-desc">Experience the pinnacle of luxury during your stay.</p>
+                    <span className="section-subtitle">{t.rooms.subtitle}</span>
+                    <h2 className="section-title">{t.rooms.title}</h2>
+                    <p className="section-desc">{t.rooms.desc}</p>
                 </div>
 
                 <div className="slider-wrapper">
@@ -195,7 +197,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                     <div className="rooms-grid" ref={sliderRef}>
                         {isLoading ? (
                             <div className="loading-state" style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '4rem' }}>
-                                Fetching live rates & availability...
+                                {t.rooms.loading}
                             </div>
                         ) : (
                             processedRooms && processedRooms.length > 0 ? (
@@ -217,7 +219,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                 <div className="overlay" />
                                                 {!room.isAvailable && hasSearched && (
                                                     <div className="sold-out-overlay">
-                                                        <span>Sold Out</span>
+                                                        <span>{t.rooms.soldOut}</span>
                                                     </div>
                                                 )}
                                             </div>
@@ -245,27 +247,27 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                     <div className="room-meta" style={{ marginTop: '6px', fontSize: '0.78rem', opacity: 0.85 }}>
                                                         <span title="Check-in & Check-out times synced from Admin">
                                                             <Clock size={14} />
-                                                            Check-in {room.defaultCheckInTime || '14:00'} · Check-out {room.defaultCheckOutTime || '11:00'}
+                                                            {t.rooms.checkInLabel} {room.defaultCheckInTime || '14:00'} · {t.rooms.checkOutLabel} {room.defaultCheckOutTime || '11:00'}
                                                         </span>
                                                     </div>
                                                 )}
 
                                                 <div className="room-footer-content">
                                                     <div className="price-tag">
-                                                        <span className="currency">₹</span>
+                                                        <span className="currency">{currencySymbol}</span>
                                                         <span className="amount">
                                                             {discount > 0 ? (
                                                                 <>
                                                                     <span style={{ textDecoration: 'line-through', opacity: 0.5, fontSize: '0.8em', marginRight: '8px' }}>
-                                                                        {room.pricePerNight}
+                                                                        {convertFromINR(room.pricePerNight).toLocaleString()}
                                                                     </span>
-                                                                    {Math.round(parseFloat(String(room.pricePerNight).replace(/,/g, '')) * (1 - discount / 100)).toLocaleString()}
+                                                                    {convertFromINR(parseFloat(String(room.pricePerNight).replace(/,/g, '')) * (1 - discount / 100)).toLocaleString()}
                                                                 </>
                                                             ) : (
-                                                                Number(String(room.pricePerNight).replace(/,/g, '')).toLocaleString()
+                                                                convertFromINR(room.pricePerNight).toLocaleString()
                                                             )}
                                                         </span>
-                                                        <span className="period">/ night</span>
+                                                        <span className="period">{t.rooms.perNight}</span>
                                                     </div>
 
                                                     <div className="booking-actions-wrapper">
@@ -288,7 +290,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                                             if (isAirbnbDisabled(room)) e.preventDefault();
                                                                         }}
                                                                     >
-                                                                        <Home size={14} className="opt-icon" /> {isAirbnbDisabled(room) ? "Recently Sold Out" : "Book on Airbnb"}
+                                                                        <Home size={14} className="opt-icon" /> {isAirbnbDisabled(room) ? t.rooms.soldOut : t.rooms.bookOnAirbnb}
                                                                     </a>
                                                                     <a
                                                                         href="https://www.instagram.com/villakaruna/"
@@ -296,7 +298,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                                         rel="noopener noreferrer"
                                                                         className="option-btn instagram"
                                                                     >
-                                                                        <Instagram size={14} className="opt-icon" /> Book Offline
+                                                                        <Instagram size={14} className="opt-icon" /> {t.rooms.bookOffline}
                                                                     </a>
                                                                 </div>
                                                             </div>
@@ -319,7 +321,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                                     }
                                                                 }}
                                                             >
-                                                                {!room.isAvailable && hasSearched ? "Sold Out" : ((checkIn && checkOut) ? "Book Stay" : "Check Availability")} <ArrowRight size={16} />
+                                                                {!room.isAvailable && hasSearched ? t.rooms.soldOut : ((checkIn && checkOut) ? t.rooms.bookStay : t.rooms.checkAvailability)} <ArrowRight size={16} />
                                                             </button>
                                                         )}
                                                     </div>
@@ -330,8 +332,8 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                 })
                             ) : (
                                 <div className="no-rooms-message">
-                                    <h3>No Rooms Available</h3>
-                                    <p>We couldn't find any rooms matching your criteria. Please try adjusting your filters.</p>
+                                    <h3>{t.rooms.noRoomsTitle}</h3>
+                                    <p>{t.rooms.noRoomsDesc}</p>
                                 </div>
                             )
                         )}

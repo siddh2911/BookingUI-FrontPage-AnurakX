@@ -8,6 +8,7 @@ import AvailabilityModal from './components/AvailabilityModal';
 import BackgroundMusic from './components/BackgroundMusic';
 import Home from './components/Home';
 import FoodOrder from './components/FoodOrder';
+import { LocaleProvider } from './context/LocaleContext';
 import './App.css';
 
 function RouteMetaUpdater() {
@@ -160,36 +161,38 @@ function App() {
   };
 
   return (
-    <Router>
-      <RouteMetaUpdater />
-      <div className="App">
-        <Header onBookNow={toggleModal} />
-        <Routes>
-          <Route path="/" element={
-            <Home
-              onSearch={handleBookStay}
-              onOpenCalendar={toggleModal}
-              checkIn={selectedDates.checkIn}
-              checkOut={selectedDates.checkOut}
-              searchResults={searchResults}
-              isLoading={isLoading}
-              hasSearched={hasSearched}
-              guestCount={guestCount}
-              setGuestCount={setGuestCount}
-              discount={discount}
-            />
-          } />
-          <Route path="/food" element={<FoodOrder />} />
-        </Routes>
-        <Footer />
-        <AvailabilityModal
-          isOpen={isModalOpen}
-          onClose={toggleModal}
-          onDateSelect={handleDateSelect}
-        />
-        <BackgroundMusic />
-      </div>
-    </Router>
+    <LocaleProvider>
+      <Router>
+        <RouteMetaUpdater />
+        <div className="App">
+          <Header onBookNow={toggleModal} />
+          <Routes>
+            <Route path="/" element={
+              <Home
+                onSearch={handleBookStay}
+                onOpenCalendar={toggleModal}
+                checkIn={selectedDates.checkIn}
+                checkOut={selectedDates.checkOut}
+                searchResults={searchResults}
+                isLoading={isLoading}
+                hasSearched={hasSearched}
+                guestCount={guestCount}
+                setGuestCount={setGuestCount}
+                discount={discount}
+              />
+            } />
+            <Route path="/food" element={<FoodOrder />} />
+          </Routes>
+          <Footer />
+          <AvailabilityModal
+            isOpen={isModalOpen}
+            onClose={toggleModal}
+            onDateSelect={handleDateSelect}
+          />
+          <BackgroundMusic />
+        </div>
+      </Router>
+    </LocaleProvider>
   );
 }
 
