@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { getRooms, getAvailability } from './services/api';
+import { trackClarityEvent } from './services/clarity';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import AvailabilityModal from './components/AvailabilityModal';
@@ -41,35 +42,35 @@ function App() {
     }
   }, [guestCount]);
 
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const toggleModal = () => {
+    setIsModalOpen(prev => {
+      if (!prev) trackClarityEvent('calendar_opened');
+      return !prev;
+    });
+  };
 
   const performSearch = async (checkIn, checkOut) => {
     setHasSearched(true);
     setIsLoading(true);
     const startStr = `${checkIn.getFullYear()}-${String(checkIn.getMonth() + 1).padStart(2, '0')}-${String(checkIn.getDate()).padStart(2, '0')}`;
     const endStr = `${checkOut.getFullYear()}-${String(checkOut.getMonth() + 1).padStart(2, '0')}-${String(checkOut.getDate()).padStart(2, '0')}`;
+    trackClarityEvent('availability_searched', { checkIn: startStr, checkOut: endStr, guests: guestCount });
 
     try {
       const availableData = await getAvailability(startStr, endStr);
+      const realRooms = allRooms.filter(r => !r.isFullVilla && String(r.id) !== 'full-villa');
 
-      const checkRoomAvailability = (id, possibleName) => {
-        const ar = availableData.find(r =>
-          String(r.id) === String(id) ||
-          (r.roomName && possibleName && r.roomName.toLowerCase().includes(possibleName.toLowerCase()))
+      const findAvailableMatch = (room) =>
+        availableData.find(ar =>
+          String(ar.id) === String(room.id) ||
+          (room.roomNumber && ar.roomNumber && String(ar.roomNumber) === String(room.roomNumber))
         );
-        if (!ar) return false;
-        return ar.isAvailable === true || ar.isAvailable === 'true' || ar.isAvailable === undefined;
-      };
 
       const areAllVillaPartsAvailable =
-        checkRoomAvailability(1, "Tranquil") &&
-        checkRoomAvailability(3, "Elite") &&
-        checkRoomAvailability(4, "Zenith");
+        realRooms.length > 0 && realRooms.every(r => Boolean(findAvailableMatch(r)));
 
       const updatedResults = allRooms.map(room => {
-        const availableRoom = availableData.find(ar => String(ar.id) === String(room.id));
-
-        if (String(room.id) === '5') {
+        if (room.isFullVilla || String(room.id) === 'full-villa') {
           return {
             ...room,
             guests: `${guestCount} Adults`,
@@ -78,12 +79,15 @@ function App() {
           };
         }
 
+        const availableRoom = findAvailableMatch(room);
         if (availableRoom) {
           return {
             ...room,
             guests: `${guestCount} Adults`,
-            isAvailable: availableRoom.isAvailable === true || availableRoom.isAvailable === 'true' || availableRoom.isAvailable === undefined,
-            pricePerNight: availableRoom.pricePerNight
+            isAvailable: true,
+            pricePerNight: availableRoom.pricePerNight ?? room.pricePerNight,
+            defaultCheckInTime: availableRoom.defaultCheckInTime ?? room.defaultCheckInTime,
+            defaultCheckOutTime: availableRoom.defaultCheckOutTime ?? room.defaultCheckOutTime
           };
         }
 

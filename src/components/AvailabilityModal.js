@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Loader } from 'lucide-react';
-import { getAvailability } from '../services/api';
+import { getMonthAvailability } from '../services/api';
 import './AvailabilityModal.css';
 
 const AvailabilityModal = ({ isOpen, onClose, onDateSelect, onSearch }) => {
@@ -11,61 +11,27 @@ const AvailabilityModal = ({ isOpen, onClose, onDateSelect, onSearch }) => {
     const [loading, setLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
-
-
-
     const fetchMonthData = useCallback(async (date) => {
         setAvailabilityData({});
+        setErrorMessage('');
         setLoading(true);
         const year = date.getFullYear();
-        const month = date.getMonth();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-        const requests = [];
-        for (let i = 1; i <= daysInMonth; i++) {
-
-            const d = new Date(year, month, i);
-            const startStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-
-            const nextDay = new Date(year, month, i + 1);
-            const endStr = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, '0')}-${String(nextDay.getDate()).padStart(2, '0')}`;
-
-            requests.push(
-                getAvailability(startStr, endStr)
-                    .then(rooms => {
-                        const allRooms = Array.isArray(rooms) ? rooms : [];
-                        // Allow rooms without an explicit status to be considered available
-                        const available = allRooms.filter(r => r.status === 'AVAILABLE' || r.status === undefined || !r.status);
-
-                        const minPrice = available.length > 0
-                            ? Math.min(...available.map(r => typeof r.pricePerNight === 'string' ? parseFloat(r.pricePerNight.replace(/,/g, '')) : (r.pricePerNight || 0)))
-                            : 0;
-
-                        let status = 'low';
-                        if (allRooms.length === 0) {
-                            // Only mark as sold-out if we actually got a successful response but 0 rooms
-                            status = 'sold-out';
-                        } else if (available.length === 1) {
-                            status = 'high';
-                        }
-
-                        return { day: i, price: minPrice || 450, status };
-                    })
-                    .catch(err => {
-                        return { day: i, price: 450, status: 'low' }; // Default to low demand on error so calendar isn't entirely crossed out
-                    })
-            );
-        }
+        const month = date.getMonth() + 1;
 
         try {
-            const results = await Promise.all(requests);
+            const monthMap = await getMonthAvailability(year, month);
             const dataMap = {};
-            results.forEach(r => {
-                dataMap[r.day] = r;
+            Object.entries(monthMap || {}).forEach(([dayKey, info]) => {
+                const dayNum = Number(dayKey);
+                dataMap[dayNum] = {
+                    day: dayNum,
+                    price: Number(info?.price) || 0,
+                    status: info?.status || 'low',
+                };
             });
             setAvailabilityData(dataMap);
         } catch (error) {
+            setErrorMessage('Unable to load live availability. Please try again.');
         } finally {
             setLoading(false);
         }

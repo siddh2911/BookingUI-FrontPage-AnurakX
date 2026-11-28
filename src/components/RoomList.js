@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
-import { Users, Maximize, ArrowRight, X, Home, Instagram, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Users, Maximize, ArrowRight, X, Home, Instagram, MapPin, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './RoomList.css';
@@ -241,6 +241,15 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                     </span>
                                                 </div>
 
+                                                {(room.defaultCheckInTime || room.defaultCheckOutTime) && (
+                                                    <div className="room-meta" style={{ marginTop: '6px', fontSize: '0.78rem', opacity: 0.85 }}>
+                                                        <span title="Check-in & Check-out times synced from Admin">
+                                                            <Clock size={14} />
+                                                            Check-in {room.defaultCheckInTime || '14:00'} · Check-out {room.defaultCheckOutTime || '11:00'}
+                                                        </span>
+                                                    </div>
+                                                )}
+
                                                 <div className="room-footer-content">
                                                     <div className="price-tag">
                                                         <span className="currency">₹</span>
@@ -253,7 +262,7 @@ const RoomList = ({ rooms: propRooms = [], isLoading = false, hasSearched = fals
                                                                     {Math.round(parseFloat(String(room.pricePerNight).replace(/,/g, '')) * (1 - discount / 100)).toLocaleString()}
                                                                 </>
                                                             ) : (
-                                                                room.pricePerNight
+                                                                Number(String(room.pricePerNight).replace(/,/g, '')).toLocaleString()
                                                             )}
                                                         </span>
                                                         <span className="period">/ night</span>
