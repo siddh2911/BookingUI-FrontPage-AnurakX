@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, Users } from 'lucide-react';
+import { getActivePromoCode } from '../utils/promo';
 import './BookingSearch.css';
 
 const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount, setGuestCount }) => {
@@ -18,14 +19,18 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
 
     const handleSearchClick = () => {
         const code = coupon.trim().toUpperCase();
+        const activePromoCode = getActivePromoCode();
         if (code) {
-            if (code === 'SUMMER10') {
+            if (code === activePromoCode) {
                 if (!checkIn || !checkOut) {
                     setCouponMessage('Please select dates first');
                 } else {
                     setCouponMessage('Code applied successfully!');
                     onSearch(10);
                 }
+            } else if (code === 'SUMMER10' || code === 'WINTER10') {
+                setCouponMessage(`Seasonal offer ended — use ${activePromoCode} instead!`);
+                onSearch(0);
             } else if (code === 'LUCKY 10') {
                 setCouponMessage('This code was valid for the first 10 users');
                 onSearch(0);
