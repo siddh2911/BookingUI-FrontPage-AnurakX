@@ -1,7 +1,14 @@
+import { hasAnalyticsConsent } from './dpdpConsent';
+
 let initialized = false;
 
 export const initClarity = () => {
     if (initialized || typeof window === 'undefined' || typeof document === 'undefined') {
+        return;
+    }
+
+    // DPDP Act 2023 (Section 6): never load third-party analytics before explicit consent
+    if (!hasAnalyticsConsent()) {
         return;
     }
 
@@ -31,9 +38,18 @@ export const initClarity = () => {
         y = l.getElementsByTagName(r)[0];
         y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', projectId);
+
+    try {
+        window.clarity('consent', true);
+    } catch {
+        // ignore
+    }
 };
 
 export const trackClarityEvent = (eventName, tags = {}) => {
+    if (!hasAnalyticsConsent()) {
+        return;
+    }
     if (typeof window === 'undefined' || typeof window.clarity !== 'function') {
         return;
     }

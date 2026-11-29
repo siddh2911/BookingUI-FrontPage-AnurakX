@@ -1,0 +1,327 @@
+.dpdp-banner {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9990;
+    max-width: 1080px;
+    margin: 0 auto;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(18px);
+    color: #f8fafc;
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 18px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+}
+
+.dpdp-banner::before {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, #d4af37 30%, #b5952f 70%, transparent);
+}
+
+.dpdp-banner-inner {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.dpdp-banner-copy {
+    flex: 1;
+    min-width: 260px;
+}
+
+.dpdp-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d4af37;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.dpdp-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #fff;
+    margin: 0 0 6px;
+}
+
+.dpdp-banner-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(248, 250, 252, 0.8);
+    margin: 0;
+}
+
+.dpdp-link {
+    color: #f3d778;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+
+.dpdp-link:hover {
+    color: #fff;
+}
+
+.dpdp-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dpdp-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.dpdp-btn-primary {
+    background: linear-gradient(135deg, #d4af37, #b5952f);
+    color: #0f172a;
+    border: 1px solid #d4af37;
+}
+
+.dpdp-btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.dpdp-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.dpdp-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.dpdp-btn-ghost {
+    background: transparent;
+    color: #f3d778;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.dpdp-btn-ghost:hover {
+    background: rgba(212, 175, 55, 0.12);
+}
+
+/* Preference Center Modal */
+.dpdp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.dpdp-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+    font-family: 'Inter', sans-serif;
+}
+
+.dpdp-modal::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.dpdp-modal-header {
+    padding: 22px 26px 16px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dpdp-modal-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 4px 0 0;
+    color: #0f172a;
+}
+
+.dpdp-close-btn {
+    background: #f1f5f9;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dpdp-close-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.dpdp-modal-body {
+    padding: 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dpdp-modal-intro {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+}
+
+.dpdp-category {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #fafafa;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dpdp-category h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0 0 4px;
+}
+
+.dpdp-category p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+}
+
+.dpdp-always-on {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #047857;
+    background: rgba(16, 185, 129, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.dpdp-toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.dpdp-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.dpdp-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: 0.25s;
+}
+
+.dpdp-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.25s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.dpdp-toggle input:checked + .dpdp-slider {
+    background: #b5952f;
+}
+
+.dpdp-toggle input:checked + .dpdp-slider::before {
+    transform: translateX(20px);
+}
+
+.dpdp-modal-footer {
+    padding: 16px 26px 22px;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.dpdp-modal-footer .dpdp-btn-secondary {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+.dpdp-modal-footer .dpdp-btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+@media (max-width: 640px) {
+    .dpdp-banner {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+    .dpdp-banner-inner {
+        padding: 16px;
+        gap: 14px;
+    }
+    .dpdp-actions {
+        width: 100%;
+    }
+    .dpdp-actions .dpdp-btn {
+        flex: 1;
+        text-align: center;
+    }
+}

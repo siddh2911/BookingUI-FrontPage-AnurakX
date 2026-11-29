@@ -8,6 +8,8 @@ import AvailabilityModal from './components/AvailabilityModal';
 import BackgroundMusic from './components/BackgroundMusic';
 import Home from './components/Home';
 import FoodOrder from './components/FoodOrder';
+import PrivacyPolicyPage from './components/PrivacyPolicyPage';
+import DpdpConsentBanner from './components/DpdpConsentBanner';
 import { LocaleProvider } from './context/LocaleContext';
 import './App.css';
 
@@ -16,13 +18,23 @@ function RouteMetaUpdater() {
 
   useEffect(() => {
     const isFood = pathname === '/food';
+    const isPrivacy = pathname === '/privacy';
     document.title = isFood
       ? 'In-House Dining & Menu | Karuna Villa Homestay Varanasi'
+      : isPrivacy
+      ? 'DPDP Privacy Notice & Data Rights | Karuna Villa Varanasi'
       : 'Karuna Villa | Best Luxury Homestay & Airbnb in Varanasi — Book Direct';
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute('href', isFood ? 'https://karunavillas.com/food' : 'https://karunavillas.com/');
+      canonical.setAttribute(
+        'href',
+        isFood
+          ? 'https://karunavillas.com/food'
+          : isPrivacy
+          ? 'https://karunavillas.com/privacy'
+          : 'https://karunavillas.com/'
+      );
     }
   }, [pathname]);
 
@@ -182,8 +194,10 @@ function App() {
               />
             } />
             <Route path="/food" element={<FoodOrder />} />
+            <Route path="/privacy" element={<PrivacyPolicyPage />} />
           </Routes>
           <Footer />
+          <DpdpConsentBanner />
           <AvailabilityModal
             isOpen={isModalOpen}
             onClose={toggleModal}
