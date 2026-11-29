@@ -5,6 +5,7 @@ import Hero from './Hero';
 import RoomList from './RoomList';
 import Amenities from './Amenities';
 import VaranasiGuide from './VaranasiGuide';
+import VaranasiEventsSection from './VaranasiEventsSection';
 import Dashboard from './Dashboard';
 import StorySection from './StorySection';
 import CustomerExperiences from './CustomerExperiences';
@@ -86,6 +87,9 @@ const Home = ({
                 </div>
                 <div className="page-section">
                     <VaranasiGuide />
+                </div>
+                <div className="page-section">
+                    <VaranasiEventsSection onOpenCalendar={onOpenCalendar} />
                 </div>
                 <div className="page-section">
                     <CustomerExperiences />

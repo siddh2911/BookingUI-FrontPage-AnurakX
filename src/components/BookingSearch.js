@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, Users } from 'lucide-react';
-import { getActivePromoCode } from '../utils/promo';
+import { getActivePromoCode, ALL_PROMO_CODES } from '../utils/promo';
 import { useLocale } from '../context/LocaleContext';
 import './BookingSearch.css';
 
@@ -34,7 +34,7 @@ const BookingSearch = ({ onSearch, onOpenCalendar, checkIn, checkOut, guestCount
                     setCouponMessage(t.search.codeApplied);
                     onSearch(10);
                 }
-            } else if (code === 'SUMMER10' || code === 'WINTER10') {
+            } else if (ALL_PROMO_CODES.has(code)) {
                 setCouponStatus('error');
                 setCouponMessage(`${t.search.seasonalEnded} ${activePromoCode} ${t.search.instead}`);
                 onSearch(0);

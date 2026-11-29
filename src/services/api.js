@@ -49,3 +49,24 @@ export const getMonthAvailability = async (year, month) => {
     }
     return await response.json();
 };
+
+export const getPublicVaranasiEvents = async () => {
+    const primaryUrl = `${API_BASE_URL}/api/public/varanasi-events`;
+    try {
+        const response = await fetch(primaryUrl);
+        if (response.ok) {
+            return await response.json();
+        }
+    } catch (_) {
+        // Fall through to local backend fallback when developing on localhost
+    }
+
+    if (isLocalHost && API_BASE_URL !== 'http://localhost:8081') {
+        const localRes = await fetch('http://localhost:8081/api/public/varanasi-events');
+        if (localRes.ok) {
+            return await localRes.json();
+        }
+    }
+
+    throw new Error('Error fetching Varanasi events');
+};
