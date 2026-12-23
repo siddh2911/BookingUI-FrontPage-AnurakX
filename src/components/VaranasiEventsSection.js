@@ -260,9 +260,14 @@ const VaranasiEventsSection = ({ onOpenCalendar }) => {
   const confirmedMatches = (data?.matchEvents || []).filter(
     (m) => m && m.kind === 'SPORTS' && m.startsAt
   );
-  const newsFeed = (data?.newsFeed || []).filter(
-    (n) => !isWeddingItem(n.title) && isEventStory(n.title)
-  );
+  const parseNewsTime = (raw) => {
+    if (!raw) return 0;
+    const ts = Date.parse(String(raw).trim().replace(/\s+IST$/i, ' +0530'));
+    return Number.isNaN(ts) ? 0 : ts;
+  };
+  const newsFeed = (data?.newsFeed || [])
+    .filter((n) => !isWeddingItem(n.title) && isEventStory(n.title))
+    .sort((a, b) => parseNewsTime(b.publishedAt) - parseNewsTime(a.publishedAt));
 
   const filteredNews =
     selectedTopic === 'All'
