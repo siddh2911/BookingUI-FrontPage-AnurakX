@@ -257,6 +257,9 @@ const VaranasiEventsSection = ({ onOpenCalendar }) => {
     (e) => !isWeddingItem(e.title) && (e.origin === 'CALENDAR' || isEventStory(e.title))
   );
   const upcoming = (data?.upcomingEvents || []).filter((e) => !isWeddingItem(e.name));
+  const confirmedMatches = (data?.matchEvents || []).filter(
+    (m) => m && m.kind === 'SPORTS' && m.startsAt
+  );
   const newsFeed = (data?.newsFeed || []).filter(
     (n) => !isWeddingItem(n.title) && isEventStory(n.title)
   );
@@ -290,6 +293,95 @@ const VaranasiEventsSection = ({ onOpenCalendar }) => {
           </div>
         ) : (
           <>
+            {confirmedMatches.length > 0 && (
+              <div
+                style={{
+                  marginBottom: '2rem',
+                  padding: '1.5rem',
+                  borderRadius: '18px',
+                  border: '1px solid rgba(212, 175, 55, 0.35)',
+                  background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92))',
+                  color: '#f8fafc',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '1.25rem',
+                }}
+              >
+                <div style={{ flex: '1 1 320px' }}>
+                  <div
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      letterSpacing: '0.16em',
+                      textTransform: 'uppercase',
+                      color: '#eab308',
+                      marginBottom: '0.4rem',
+                    }}
+                  >
+                    Match Weekend at Karuna
+                  </div>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontSize: '1.35rem',
+                      fontWeight: 700,
+                      color: '#ffffff',
+                    }}
+                  >
+                    Cricket weekend stay: room, shared cab &amp; late dinner
+                  </h3>
+                  <p
+                    style={{
+                      margin: '0.5rem 0 0.75rem',
+                      fontSize: '0.92rem',
+                      color: '#cbd5e1',
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    Heading to a cricket weekend in Varanasi? Stay in a calm homestay with arranged
+                    shared cab transfers to the stadium and warm homestyle dinner waiting after the
+                    match.
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {confirmedMatches.slice(0, 3).map((m) => (
+                      <span
+                        key={m.id || `${m.title}-${m.startsAt}`}
+                        style={{
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                          padding: '0.3rem 0.7rem',
+                          borderRadius: '999px',
+                          background: 'rgba(255, 255, 255, 0.1)',
+                          border: '1px solid rgba(255, 255, 255, 0.18)',
+                          color: '#f1f5f9',
+                        }}
+                      >
+                        {m.title} · {m.startsAt}
+                        {m.endsAt && m.endsAt !== m.startsAt ? ` to ${m.endsAt}` : ''}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <a
+                  href="#booking"
+                  style={{
+                    padding: '0.75rem 1.35rem',
+                    borderRadius: '999px',
+                    background: '#d4af37',
+                    color: '#0f172a',
+                    fontWeight: 700,
+                    fontSize: '0.88rem',
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Check Cricket Weekend Rooms
+                </a>
+              </div>
+            )}
+
             <div className="ve-tabs" role="tablist" aria-label="Varanasi events views">
               <button
                 type="button"
